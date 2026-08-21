@@ -12,20 +12,17 @@ and pose-flip analysis, compute optimization for embedded deployment, and
 detector retraining.
 
 ## What this pipeline does
+```
 RGB frame
-└─ YOLO keypoint detection (4 face classes, 6 keypoints each)
-└─ detection cleanup (per-class dedup + impossible-pair filter)
-└─ multi-face PnP → initial 6-DoF pose
-└─ gated depth branch:
-depth crop → point cloud → voxel downsample
-→ DBSCAN isolation → lab ICP (rotation) → gate check
-- accepted → output = ICP rotation + PnP translation
-- rejected → output = PnP pose unchanged
-- 
-PnP recovers an initial pose from 2D-3D keypoint correspondences. A gated
-ICP stage then refines **rotation only** against the observed depth cloud,
-but only when a calibrated, ground-truth-free gate judges the refinement
-trustworthy — translation is always taken from PnP.
+ └─ YOLO keypoint detection (4 face classes, 6 keypoints each)
+     └─ detection cleanup (per-class dedup + impossible-pair filter)
+         └─ multi-face PnP  →  initial 6-DoF pose
+             └─ gated depth branch:
+                  depth crop → point cloud → voxel downsample
+                  → DBSCAN isolation → lab ICP (rotation) → gate check
+                     - accepted → output = ICP rotation + PnP translation
+                     - rejected → output = PnP pose unchanged
+```
 
 ## Key results
 
