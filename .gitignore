@@ -27,3 +27,4 @@ estimator/weights/*/full100/
 fig_*.png
 dbg_*
 *.csv
+.github/
