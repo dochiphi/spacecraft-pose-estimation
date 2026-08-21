@@ -3,7 +3,7 @@ from mathutils import Vector
 from bpy import context
 import numpy as np
 import itertools
-import cv2
+# import cv2
 from bpy_extras.object_utils import world_to_camera_view
 import os
 import re
@@ -72,7 +72,7 @@ class KeyPoints():
         return keypoints_sorted
 
     def draw_keypoints(self, output_path, keypoints):
-        # Load image using OpenCV
+        import cv2
         img = cv2.imread(output_path)
         if img is None:
             print(f"Could not load image: {output_path}")

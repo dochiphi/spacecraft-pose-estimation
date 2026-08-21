@@ -1,0 +1,428 @@
+# Blender 5.0.1 MTL File: 'spacecraft.blend'
+# www.blender.org
+
+newmtl BoxA
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd /home/sabal/Vision_with_depth/Robot-Vision/data generator/Blender Scene/assets/cardboard/uploads_files_705323_Cardboard_Box_usd/boxA.jpg
+map_Bump -bm 1.000000 /home/sabal/Vision_with_depth/Robot-Vision/data generator/Blender Scene/assets/cardboard/uploads_files_705323_Cardboard_Box_usd/boxA_normal.jpg
+
+newmtl GraniteSlate
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+
+newmtl GraniteTablePillar
+Ns 440.413177
+Ka 0.359091 0.359091 0.359091
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+
+newmtl Ground
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.000000 0.000000 0.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+
+newmtl Material
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd /home/sabal/Vision_with_depth/Robot-Vision/data generator/Blender Scene/assets/lab device/T_ElectricBox_D.tga
+map_Ns /home/sabal/Vision_with_depth/Robot-Vision/data generator/Blender Scene/assets/lab device/T_ElectricBox_R.tga
+map_refl /home/sabal/Vision_with_depth/Robot-Vision/data generator/Blender Scene/assets/lab device/T_ElectricBox_M.tga
+map_Bump -bm 1.000000 /home/sabal/Vision_with_depth/Robot-Vision/data generator/Blender Scene/assets/lab device/T_ElectricBox_N.tga
+
+newmtl Material.001
+Ns 360.000000
+Ka 0.750000 0.750000 0.750000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 3
+map_Kd /home/sabal/Vision_with_depth/Robot-Vision/data generator/Blender Scene/assets/Warehouse Shelf/Textures/Unity/Dirty/2K/Triangulated_Material.001_AlbedoTransparency.png
+map_refl /home/sabal/Vision_with_depth/Robot-Vision/data generator/Blender Scene/assets/Warehouse Shelf/Textures/Unity/Dirty/2K/Triangulated_Material.001_MetallicSmoothness.png
+map_Bump -bm 1.000000 /home/sabal/Vision_with_depth/Robot-Vision/data generator/Blender Scene/assets/Warehouse Shelf/Textures/Unity/Dirty/2K/Triangulated_Material.001_Normal.png
+
+newmtl Material.002
+Ns 360.000000
+Ka 0.750000 0.750000 0.750000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 3
+map_Kd /home/sabal/Vision_with_depth/Robot-Vision/data generator/Blender Scene/assets/Warehouse Shelf/Textures/Unity/Dirty/2K/Triangulated_Material.001_AlbedoTransparency.png
+map_refl /home/sabal/Vision_with_depth/Robot-Vision/data generator/Blender Scene/assets/Warehouse Shelf/Textures/Unity/Dirty/2K/Triangulated_Material.001_MetallicSmoothness.png
+map_Bump -bm 1.000000 /home/sabal/Vision_with_depth/Robot-Vision/data generator/Blender Scene/assets/Warehouse Shelf/Textures/Unity/Dirty/2K/Triangulated_Material.001_Normal.png
+
+newmtl Material.003
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+
+newmtl Material.004
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.200000 0.200000 0.200000
+Ni 1.500000
+d 1.000000
+illum 2
+
+newmtl Material__4.002
+Ns 19.000008
+Ka 1.000000 1.000000 1.000000
+Ks 0.014500 0.014500 0.014500
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd /home/sabal/Vision_with_depth/Robot-Vision/data generator/Blender Scene/assets/GREEN_SHELF/2048X2048/JPEG/shelfs_DefaultMaterial_Diffuse.jpg
+map_refl /home/sabal/Vision_with_depth/Robot-Vision/data generator/Blender Scene/assets/GREEN_SHELF/2048X2048/JPEG/shelfs_DefaultMaterial_Height.jpg
+map_Bump /home/sabal/Vision_with_depth/Robot-Vision/data generator/Blender Scene/assets/GREEN_SHELF/2048X2048/JPEG/shelfs_DefaultMaterial_Normal.jpg
+
+newmtl None.001
+Ka 1.000000 1.000000 1.000000
+Ks 0.800000 0.800000 0.800000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd /home/sabal/Vision_with_depth/Robot-Vision/data generator/Blender Scene/assets/uploads_files_3084981_Case_obj/Textures/Case_Base_Color.png
+map_Ns /home/sabal/Vision_with_depth/Robot-Vision/data generator/Blender Scene/assets/uploads_files_3084981_Case_obj/Textures/Case_Roughness.png
+map_refl /home/sabal/Vision_with_depth/Robot-Vision/data generator/Blender Scene/assets/uploads_files_3084981_Case_obj/Textures/Case_Metallic.png
+map_Bump /home/sabal/Vision_with_depth/Robot-Vision/data generator/Blender Scene/assets/uploads_files_3084981_Case_obj/Textures/Case_Normal_OpenGL.png
+
+newmtl Shelf
+Ka 1.000000 1.000000 1.000000
+Ks 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.520000
+d 1.000000
+illum 2
+map_Kd /home/sabal/Vision_with_depth/Robot-Vision/data generator/Blender Scene/assets/shelf/Textures/Shelf_Albedo.tga
+map_Ns /home/sabal/Vision_with_depth/Robot-Vision/data generator/Blender Scene/assets/shelf/Textures/Shelf_Roughness.tga
+map_refl /home/sabal/Vision_with_depth/Robot-Vision/data generator/Blender Scene/assets/shelf/Textures/Shelf_Metallic.tga
+map_Bump -bm 1.000000 /home/sabal/Vision_with_depth/Robot-Vision/data generator/Blender Scene/assets/shelf/Textures/Shelf_Normal.tga
+
+newmtl SilverPillar
+Ns 24.591932
+Ka 1.000000 1.000000 1.000000
+Kd 0.446304 0.446304 0.446304
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+
+newmtl bluePanelTexture
+Ns 360.000000
+Ka 0.431818 0.431818 0.431818
+Kd 0.005181 0.270498 1.000000
+Ks 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+
+newmtl bluePanelTextureFlipped
+Ns 360.000000
+Ka 0.431818 0.431818 0.431818
+Kd 0.005181 0.270498 1.000000
+Ks 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+
+newmtl bluePanelTexturePaintedBlack
+Ns 360.000000
+Ka 0.431818 0.431818 0.431818
+Kd 0.005181 0.270498 1.000000
+Ks 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+
+newmtl dec_damage_wall
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+illum 2
+map_Kd dec_damage_wall_Color.png
+map_d dec_damage_wall_Mask.png
+map_Bump -bm 1.000000 dec_damage_wall_Normal.png
+
+newmtl dec_garage_sewage
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+illum 2
+map_Kd dec_garage_sewage_BaseColor.png
+map_Ns dec_garage_sewage_Roughness.png
+map_refl dec_garage_sewage_Metallic.png
+map_d dec_garage_sewage_alphamask.psd
+map_Bump -bm 1.000000 dec_garage_sewage_Normal.png
+
+newmtl globalTexture.001
+Ns 9.111565
+Ka 1.000000 1.000000 1.000000
+Kd 0.000000 0.000000 0.000000
+Ks 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+
+newmtl mat_concrete_wall
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd /d/3D graphics/CG Trader/CG Trader Garage/Working files/concrete/Material_Base_color.png
+map_Ns /d/3D graphics/CG Trader/CG Trader Garage/Working files/concrete/Material_Roughness.png
+map_Bump -bm 1.000000 /d/3D graphics/CG Trader/CG Trader Garage/Working files/concrete/Material_Normal_OpenGL.png
+
+newmtl mat_concrete_wall.001
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Ns Garage_wall textures_mat_concrete_wall.001_Roughness.png
+
+newmtl mat_garage_cable
+Ns 130.401230
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+illum 2
+map_d mat_garage_cable_alphamask.psd
+map_Bump -bm 1.000000 mat_garage_cable_Normal_OpenGL.png
+
+newmtl mat_garage_canister
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd mat_garage_canister_Base_color.png
+map_Ns mat_garage_canister_Roughness.png
+map_Bump -bm 1.000000 mat_garage_canister_Normal_OpenGL.png
+
+newmtl mat_garage_car_jack
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd mat_garage_car_jack_Base_color.png
+map_Ns mat_garage_car_jack_Roughness.png
+map_refl mat_garage_car_jack_Metallic.png
+map_Bump -bm 1.000000 mat_garage_car_jack_Normal_OpenGL.png
+
+newmtl mat_garage_concrete_slabs
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd mat_garage_concrete_slabs_Base_color.png
+map_Ns mat_garage_concrete_slabs_Roughness.png
+map_Bump -bm 1.000000 mat_garage_concrete_slabs_Normal_OpenGL.png
+
+newmtl mat_garage_floor
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd mat_garage_floor_diffuseOriginal.bmp
+map_Bump -bm 1.000000 mat_garage_floor_normal.bmp
+
+newmtl mat_garage_lamp
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd mat_garage_lamp_base_color.png
+map_Ke mat_garage_lamp_base_color.png
+
+newmtl mat_garage_metal
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd mat_garage_metal_BaseColor.png
+map_Ns mat_garage_metal_Roughness.png
+map_Bump -bm 1.000000 mat_garage_metal_Normal.png
+
+newmtl mat_garage_poster
+Ns 215.080872
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd /home/sabal/Vision_with_depth/Robot-Vision/data generator/Blender Scene/assets/images/Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg
+
+newmtl mat_garage_poster_building
+Ns 215.080872
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd /home/sabal/Vision_with_depth/Robot-Vision/data generator/Blender Scene/assets/images/architecture.jpg
+
+newmtl mat_garage_tool_stand
+Ka 1.000000 1.000000 1.000000
+Kd 0.075106 0.770886 0.800553
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Ns mat_tool_stand_Roughness.png
+map_refl mat_tool_stand_Metallic.png
+map_Bump -bm 1.000000 mat_tool_stand_Normal_OpenGL.png
+
+newmtl mat_garage_tool_table
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Ns mat_garage_tool_table_Roughness.png
+map_refl mat_garage_tool_table_Metallic.png
+map_Bump -bm 1.000000 mat_garage_tool_table_Normal_OpenGL.png
+
+newmtl mat_garage_wheel
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd mat_garage_wheel_BaseColor.png
+map_Ns mat_garage_wheel_Roughness.png
+map_refl mat_garage_wheel_Metallic.png
+map_Bump -bm 1.000000 mat_garage_wheel_Normal.png
+
+newmtl mat_garage_wood
+Ns 34.293556
+Ka 0.500000 0.500000 0.500000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 3
+map_Kd mat_garage_wood_diffuse.jpg
+map_Bump -bm 1.000000 mat_garage_wood_normal.jpg
+
+newmtl trim_garage_metal_blue
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Ns trim_garage_metal_Roughness.png
+map_refl trim_garage_metal_Metallic.png
+
+newmtl trim_garage_metal_grey
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd trim_garage_metal_blue_BaseColor.png
+map_Ns trim_garage_metal_Roughness.png
+map_refl trim_garage_metal_Metallic.png
+map_Bump -bm 1.000000 trim_garage_metal_Normal.png
+
+newmtl trim_garage_metal_red
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd trim_garage_metal_BaseColor.png
+map_Ns trim_garage_metal_Roughness.png
+map_refl trim_garage_metal_Metallic.png
+
+newmtl trim_garage_metal_yellow
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Ns trim_garage_metal_Roughness.png
+map_refl trim_garage_metal_Metallic.png
+
+newmtl yellowPanelTexture
+Ns 360.000000
+Ka 0.502273 0.502273 0.502273
+Kd 0.745400 0.571126 0.023154
+Ks 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3

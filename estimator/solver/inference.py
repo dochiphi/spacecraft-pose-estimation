@@ -9,8 +9,8 @@ import argparse
 
 parser = argparse.ArgumentParser(description="Run Pose Estimation")
 parser.add_argument('-m', '--modelformat', type=str, default='format_3.4', help='Path to the folder containing model weights')
-parser.add_argument('-t', '--testdir', type=str, default='./local/from ubuntu/test_dataset/version3', help='Path to the test dataset directory')
-parser.add_argument('-i', '--image', type=str, default='000350.png', help='Path to the input image')
+parser.add_argument('-t', '--testdir', type=str, default="/home/ethan_vision/Vision_with_depth/Robot-Vision/data generator/utils/test_export_05_60_3000")
+parser.add_argument('-i', '--image', type=str, default='000666.png', help='Path to the input image')
 
 
 args = parser.parse_args()
@@ -19,7 +19,8 @@ model_version = args.modelformat
 image_filename = args.image
 test_dataset_dir = args.testdir
 img_path = os.path.join(test_dataset_dir, f'images/{image_filename}')
-model_path = f"./estimator/weights/{model_version}/best.pt"
+model_path = f"/home/ethan_vision/Vision_with_depth/Robot-Vision/estimator/weights/{model_version}/best.pt"
+#model_path="/home/ethan_vision/Vision_with_depth/Robot-Vision/TRAIN/training/runs/pose/runs_spacecraft/full100/weights/best.pt"
 
 frame = cv2.imread(img_path)
 yoloinstance = yolo.YOLODetect(model_path)

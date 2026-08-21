@@ -152,32 +152,26 @@ class Randomizer():
         if self.settings.rotateObjectZ: objRz = random.uniform(*rotation)
         
         obj.location = Vector((objx, objy, objz))
-        obj.rotation_euler = (math.radians(objRx), math.radians(objRy), math.radians(objRz))
+        # set a provisional random rotation; alias case overrides below
+        obj.rotation_euler = (math.radians(objRx),
+                              math.radians(objRy),
+                              math.radians(objRz))
 
-
-
-        #random camera position
+        # random camera position
         if self.settings.changeCameraPositionX: camx = random.uniform(*camBoundsX)
         if self.settings.changeCameraPositionY: camy = random.uniform(*camBoundsY)
         if self.settings.changeCameraPositionZ: camz = random.uniform(*camBoundsZ)
         if random.random() > 0.05:
             self.data.camera.location = Vector((camx, camy, camz))
-        distance = self._set_min_max_distance()
-        self._lookAtObject()
-        # self._lookAtObject_withoutOffset()
-        
+        distance = self._set_min_max_distance()      # camera now at final position
 
-        # use_old = False
-        # if use_old:    
-        #     offsetVal = 0.05
-        #     if distance < 0.4:
-        #         offsetVal = 0.015
-        #     self._offset_camera_position(offsetVal)
-        #     #random camera rotation
-        #     self._randomize_camera_rotation()
-        #     #restore actual random z position
-        #     camera.location = Vector((camera.location.x, camera.location.y, camz))
-        #     self._lookAtObject_withoutOffset()
+        # NOW aim a face, with the camera in its final spot
+        if random.random() < Config.alias_prone_fraction:
+            self._alias_face = self._orient_face_toward_camera()
+        else:
+            self._alias_face = None
+
+        self._lookAtObject()
 
     def randomize_lights(self):
         energyR = (1, 8)
@@ -185,6 +179,37 @@ class Randomizer():
         lightProperty.energy = random.uniform(*energyR)
         for p in self.data.lights.objects:
                 p.hide_render = random.random() < 0.15
+    def _orient_face_toward_camera(self, tilt_deg=(3, 12)):
+        """Rotate the object so one randomly chosen face normal points at the
+        camera (alias-prone near-head-on view), with random in-plane spin and a
+        few degrees of tilt so PnP flips cleanly rather than degenerating."""
+        import mathutils
+        # face normals in the OBJECT local frame (from keypoint geometry)
+        normals = {
+            'a': mathutils.Vector(( 0,  1,  0)),
+            'b': mathutils.Vector((-1,  0,  0)),
+            'c': mathutils.Vector(( 0, -1,  0)),
+            'd': mathutils.Vector(( 1,  0,  0)),
+        }
+        face = random.choice(list(normals))
+        n_local = normals[face]
+        cam = self.data.camera.location
+        obj = self.data.obj_controller.location
+        # direction from object to camera, in world
+        to_cam = (cam - obj).normalized()
+        # base rotation: map the local face normal onto the object->camera dir
+        q_align = n_local.rotation_difference(to_cam)
+        # random in-plane spin about the viewing axis
+        spin = mathutils.Quaternion(to_cam, random.uniform(0, 2*math.pi))
+        # small tilt so the face is NEAR head-on, not perfectly coplanar
+        tilt_axis = mathutils.Vector((random.uniform(-1,1),
+                                      random.uniform(-1,1),
+                                      random.uniform(-1,1))).normalized()
+        tilt = mathutils.Quaternion(
+            tilt_axis, math.radians(random.uniform(*tilt_deg)))
+        q = tilt @ spin @ q_align
+        self.data.obj_controller.rotation_euler = q.to_euler()
+        return face
 
 
 

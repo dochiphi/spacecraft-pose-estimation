@@ -1,29 +1,25 @@
-import sys
-path_to_blender_packages = "/Users/sabaldahal/Desktop/College/WORK-RESEARCH LAB/spacecraft blender/src/v2/Robot-Vision/local/blender_packages"
-sys.path.append(path_to_blender_packages)
-import os
-current_path = os.path.realpath(__file__)
-sys.path.append(os.path.dirname(current_path))
+import sys, os
+sys.path.insert(0, "/home/ethan_vision/Vision_with_depth/Robot-Vision/data generator")
 
-
+import importlib, utils.config
+importlib.reload(utils.config)
+from utils.config import Config
 
 import bpy
 from mathutils import Vector
 from bpy import context
 import numpy as np
 import itertools
-import cv2
+# import cv2
+import glob
 from bpy_extras.object_utils import world_to_camera_view
-import os
 import time
-
-from utils.config import Config
 from utils.bbox import *
 from utils.keypoints import *
 from utils.randomizer import *
 from utils.sdgdata import *
 from utils.dataformatter import *
-from utils.transformation_matrix import * 
+from utils.transformation_matrix import *
 
 
 
@@ -84,9 +80,32 @@ base_dir = os.makedirs(dir, exist_ok=True)
 image_dir = os.path.join(dir, "images")
 label_dir = os.path.join(dir, "labels")
 matrix_label_dir = os.path.join(dir, "transformation_matrices")
+depth_dir = os.path.join(dir, "depth")
 os.makedirs(image_dir, exist_ok=True)
 os.makedirs(label_dir, exist_ok=True)
 os.makedirs(matrix_label_dir, exist_ok=True)
+os.makedirs(depth_dir, exist_ok=True)
+
+
+### ----------------------------------------------------------------------
+### depth pass setup (runs ONCE, before the loop)
+### Adds a depth (Z) render pass and a File Output node that writes one
+### 32-bit EXR per render. RGB is preserved by wiring Render Layers -> Composite.
+### NOTE: if your .blend already uses a custom compositor graph, do not
+###       overwrite it -- adapt this to feed into your existing nodes instead.
+### ----------------------------------------------------------------------
+### depth pass setup (Blender 5.0 compositor API)
+### depth pass setup (Blender 5.0 compositor API)
+### depth pass setup (Blender 5.0 compositor API, runs once)
+scene.view_layers["ViewLayer"].use_pass_z = True
+depth_dir = os.path.join(dir, "depth")
+os.makedirs(depth_dir, exist_ok=True)
+
+### render quality (tunable). Depth Z-pass is exact regardless of samples;
+### only the RGB needs enough samples for YOLO to detect cleanly.
+EVAL_SAMPLES = 128                                                 # lower (32-64) = faster, noisier RGB
+if scene.render.engine == 'CYCLES':
+    scene.cycles.samples = EVAL_SAMPLES
 
 
 ### data generation customization
@@ -128,9 +147,22 @@ while totalimages > 0:
 
     print("rendering...")
     renderstarttime = time.time()
+    # clear any stale temp depth file so the glob below matches exactly this render
+    for f in glob.glob(os.path.join(depth_dir, "tmp_depth_*.exr")):
+        os.remove(f)
     with stdout_redirected():
         render(image_path)
     rendertime = time.time() - renderstarttime
+
+    # rename the depth EXR to match the image index (outside the redirect so prints are visible)
+    written = glob.glob(os.path.join(depth_dir, "tmp_depth_*.exr"))
+    if written:
+        depth_path = os.path.join(depth_dir, f"{image_index:06d}.exr")
+        os.replace(written[0], depth_path)
+        print(f"OK depth: {depth_path}")
+    else:
+        print(f"WARNING: no depth EXR written for frame {image_index:06d} - check compositor wiring")
+
     #temp visualization
     #---------------------------
     # f_bbox, f_keypoints = data_formatter.filter_objects(bboxData, keypointsData)
@@ -161,3 +193,4 @@ try:
     coco_data_writer.send(True)
 except StopIteration:
     print("Coco Generator Stopped")
+

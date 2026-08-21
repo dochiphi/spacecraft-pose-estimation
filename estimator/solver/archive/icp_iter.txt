@@ -1,0 +1,4 @@
+max_iter 50: rot_err_median 1.85  time_median 71.0 ms
+max_iter 30: rot_err_median 1.78  time_median 52.5 ms
+max_iter 20: rot_err_median 1.47  time_median 44.7 ms
+max_iter 10: rot_err_median 1.71  time_median 34.5 ms

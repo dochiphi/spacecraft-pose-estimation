@@ -1,0 +1,13 @@
+path: /home/ethan_vision/Vision_with_depth/Robot-Vision/TRAIN/dataset_3000
+train: images/train
+val: images/val
+test: images/test
+
+kpt_shape: [6, 3]
+flip_idx: [1, 0, 3, 2, 5, 4]
+
+names:
+  0: faceA
+  1: faceB
+  2: faceC
+  3: faceD

@@ -1,18 +1,29 @@
-
-# Ignore local development files and libraries
-**/__pycache__/
-**/local/
-**/trash/
 venv/
-.venv/
-**/.DS_Store
-.DS_Store
-runs/
-**/*.zip
+__pycache__/
+*.pyc
 
-/Modified YOLO/*
-!/Modified YOLO/modified files/
+# datasets (large, regenerable)
+data generator/utils/test_export_*/
+data generator/utils/close_300/
+data generator/utils/closeup_dataset/
+TRAIN/dataset_3000/images/
+TRAIN/dataset_3000/labels/
+TRAIN/training/runs/
 
-**/node_modules/
+# blender bundled binaries, third-party marketplace assets, and scene files (too large for git)
+data generator/blender_packages/
+data generator/Blender Scene/assets/
+data generator/Blender Scene/*.blend
+data generator/Blender Scene/*.blend1
 
-documentation/manual/src/
+# weights and training-run artifacts (keep args.yaml for provenance)
+*.pt
+*.onnx
+estimator/weights/*/full100/
+!estimator/weights/*/full100/args.yaml
+
+# generated figures / debug dumps / result CSVs
+*.ply
+fig_*.png
+dbg_*
+*.csv

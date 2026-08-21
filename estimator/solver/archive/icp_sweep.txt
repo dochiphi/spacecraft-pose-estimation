@@ -1,0 +1,4 @@
+voxel 0.000: pts~17854  rot_err_median 1.42  rot_err_p90 88.07  time_median 162.6 ms
+voxel 0.003: pts~2013  rot_err_median 1.51  rot_err_p90 108.56  time_median 73.0 ms
+voxel 0.005: pts~814  rot_err_median 36.09  rot_err_p90 156.24  time_median 29.1 ms
+voxel 0.008: pts~348  rot_err_median 68.86  rot_err_p90 163.83  time_median 16.3 ms

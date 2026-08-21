@@ -1,0 +1,20 @@
+{
+ "fx": 429.044677734375,
+ "fy": 429.044677734375,
+ "baseline_m": 0.05,
+ "subpixel_px": 0.03125,
+ "sigma_d_px": 0.09411273777192133,
+ "min_z": 0.195,
+ "max_z": 10.0,
+ "edge_jump_m": 0.02,
+ "edge_band_px": 2,
+ "edge_sigma_px": 0.7,
+ "fly_prob": 0.3,
+ "grazing_deg": 78.0,
+ "grazing_soft": 0.1,
+ "grazing_pmax": 0.9,
+ "speckle_prob": 0.01,
+ "blob_rate_per_px": 3e-05,
+ "blob_iters_max": 2,
+ "occlusion": true
+}

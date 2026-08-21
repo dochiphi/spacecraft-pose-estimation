@@ -1,0 +1,67 @@
+{
+ "z_min": 0.2145,
+ "z_max": 0.5873,
+ "z_max_terms": {
+  "noise": 0.5873,
+  "density": 3.6757,
+  "task": 0.6,
+  "h_relief": 0.0049,
+  "A_proj": 0.1449
+ },
+ "tau_m": 0.004,
+ "fitness_min": 0.382,
+ "fitness_stats": {
+  "correct_p5": 0.3821164134319701,
+  "correct_p50": 0.7495462794918331,
+  "alias_p50": 0.7217391304347827,
+  "alias_p95": 0.8798449612403101,
+  "n_correct": 199,
+  "n_alias": 1393,
+  "correct_fail_frac": 0.0,
+  "skipped_poses": 1
+ },
+ "pose_move_min_deg": 0.3,
+ "pose_move_max_deg": 30.0,
+ "pose_move_sources": {
+  "min": "pnp_monte_carlo",
+  "max": "alias_scan",
+  "pnp_mc": {
+   "median": 0.3056361110767846,
+   "p90": 0.6544119482494121,
+   "n": 200
+  }
+ },
+ "min_points": 300,
+ "min_alias_angle_deg": 90.0,
+ "alias_source": "alias.json",
+ "noise_params": {
+  "fx": 447.0,
+  "fy": 447.0,
+  "baseline_m": 0.05,
+  "subpixel_px": 0.03125,
+  "sigma_d_px": 0.08,
+  "min_z": 0.195,
+  "max_z": 10.0,
+  "edge_jump_m": 0.02,
+  "edge_band_px": 2,
+  "edge_sigma_px": 0.7,
+  "fly_prob": 0.3,
+  "grazing_deg": 78.0,
+  "grazing_soft": 0.1,
+  "grazing_pmax": 0.9,
+  "speckle_prob": 0.01,
+  "blob_rate_per_px": 3e-05,
+  "blob_iters_max": 2,
+  "occlusion": true
+ },
+ "calibration": {
+  "M": 200,
+  "use_noise": false,
+  "render_scale": 1.0,
+  "seed": 0,
+  "g": 0.25,
+  "n_min": 1500,
+  "valid_frac": 0.7,
+  "sigma_kp_px": 2.0
+ }
+}

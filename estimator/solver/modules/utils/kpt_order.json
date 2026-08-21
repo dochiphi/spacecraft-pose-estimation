@@ -1,0 +1,34 @@
+{
+ "faceA": [
+  "kpt_a_bottom_left",
+  "kpt_a_bottom_right",
+  "kpt_a_middle_left",
+  "kpt_a_middle_right",
+  "kpt_a_top_left",
+  "kpt_a_top_right"
+ ],
+ "faceB": [
+  "kpt_b_bottom_left",
+  "kpt_b_bottom_right",
+  "kpt_b_middle_left",
+  "kpt_b_middle_right",
+  "kpt_b_top_left",
+  "kpt_b_top_right"
+ ],
+ "faceC": [
+  "kpt_c_bottom_left",
+  "kpt_c_bottom_right",
+  "kpt_c_middle_left",
+  "kpt_c_middle_right",
+  "kpt_c_top_left",
+  "kpt_c_top_right"
+ ],
+ "faceD": [
+  "kpt_d_bottom_left",
+  "kpt_d_bottom_right",
+  "kpt_d_middle_left",
+  "kpt_d_middle_right",
+  "kpt_d_top_left",
+  "kpt_d_top_right"
+ ]
+}

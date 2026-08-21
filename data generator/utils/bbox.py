@@ -3,7 +3,7 @@ from mathutils import Vector
 from bpy import context
 import numpy as np
 import itertools
-import cv2
+# import cv2
 from bpy_extras.object_utils import world_to_camera_view
 import os
 
@@ -15,7 +15,7 @@ class BoundingBox():
     # A helper funtion to draw bounding box on the image using OpenCV
     # useful only for testing and visualization
     def draw_bbox(self, output_path, bbox):
-        # Load image using OpenCV
+        import cv2                
         img = cv2.imread(output_path)
         if img is None:
             print(f"Could not load image: {output_path}")
