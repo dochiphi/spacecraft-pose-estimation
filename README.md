@@ -1,68 +1,78 @@
-# Robot-Vision
-Computer Vision tools and pipelines for spacecraft robotics research.
+# Spacecraft 6-DoF Pose Estimation — Gated Depth-ICP Pipeline
 
-This repository contains data generation, training, and inference code used to build and evaluate 6-DoF pose estimators and related tooling for robotic perception experiments.
+A 6-DoF pose estimation pipeline for a symmetric, non-cooperative spacecraft
+mock-up, built for autonomous robotic grasping. Combines YOLO keypoint
+detection, multi-face PnP, and a gated depth-ICP refinement stage, targeting
+deployment on a Jetson Orin Nano with an Intel RealSense D435i.
 
-## Contents
-- **Overview:** 
-- **Repository structure:** 
-- **Quickstart:** 
+This repository builds on an original YOLO + PnP pipeline by
+[Sabal Dahal](https://github.com/sabaldahal/Robot-Vision), extending it with
+depth-based pose refinement, a ground-truth-free gating mechanism, symmetry
+and pose-flip analysis, compute optimization for embedded deployment, and
+detector retraining.
 
-## Overview
-- Scripts and utilities to generate synthetic datasets (Blender-based).
-	- Supports multiple objects(Might need few adjustments [FUTURE WORK]) OR multiple classes within the same object
-	- Currently fully supports multiple classes within the same object. 
-	- Object used in this case has the following classes: FaceA, FaceB, FaceC, FaceD
-	- Outputs data in COCO format along with the rendered images
-	- Supports YOLO format output too (needs a little adjustment [FUTURE WORK])
-- Training and evaluation pipelines for pose estimation (multiple formats supported).
-- Inference utilities to run models on images/videos and compute pose errors.
-- Calculates Pose using PnP (Iterative and IPPE)
+## What this pipeline does
+RGB frame
+└─ YOLO keypoint detection (4 face classes, 6 keypoints each)
+└─ detection cleanup (per-class dedup + impossible-pair filter)
+└─ multi-face PnP → initial 6-DoF pose
+└─ gated depth branch:
+depth crop → point cloud → voxel downsample
+→ DBSCAN isolation → lab ICP (rotation) → gate check
+- accepted → output = ICP rotation + PnP translation
+- rejected → output = PnP pose unchanged
+- 
+PnP recovers an initial pose from 2D-3D keypoint correspondences. A gated
+ICP stage then refines **rotation only** against the observed depth cloud,
+but only when a calibrated, ground-truth-free gate judges the refinement
+trustworthy — translation is always taken from PnP.
 
-## Repository structure
-- **data generator/**: Blender-based dataset generation and formatting utilities (e.g., `runinblender.py`, `sdgdata.py`, `bbox.py`). Use these to synthesize images, bounding boxes, keypoints, and transformation matrices.
-- **estimator/**: Inference and model-related code. Key files:
-	- [estimator/inference.py](estimator/inference.py) — single-class inference pipeline.
-	- [estimator/inferencemulticlass.py](estimator/inferencemulticlass.py) — multiclass inference.
-	- [estimator/model/] — model assets and coordinate formats.
-- **solver/**: Pose estimation algorithms, pose metrics, and evaluation utilities (e.g., `pose.py`, `posevideo.py`, `error_metrics.py`).
-- **TRAIN/**: Training helper scripts and notebooks. See `TRAIN/training/train.py` and the notebooks for examples.
-- **local/**: Local development helpers, Blender-specific packages, and debugging scripts used during dataset generation and experimentation.
-- **coordinatesUtils/**: Coordinate transform helpers and utilities for building / parsing transformation matrices.
-- **test_dataset/**: Example dataset layouts and pretrained weights for quick testing.
-- **weights/**: Trained model checkpoints organized by dataset/format.
+## Key results
 
-## Quickstart
-Prerequisites: Python 3.8+, common packages such as `numpy`, `opencv-python`, and a deep learning framework (PyTorch) for model code. Install required packages as appropriate for your setup.
+- **Gated ICP** reduces mean rotation error by 52% on moderate-error frames
+  (12.58° → 6.02°, n=312) while leaving already-accurate poses essentially
+  untouched (2.7% worsened by >1°), evaluated on 2168 in-envelope synthetic
+  frames.
+- **Detector retraining** on an expanded synthetic set cut mean PnP rotation
+  error from 14.63° to 5.63° on held-out test frames, before any depth
+  refinement — improving the pose baseline directly.
+- **Compute**: the depth branch was optimized from an unusable ~2.3 s/frame
+  to a bounded 45–60 ms/frame (RTX 3070), via voxel-downsampling and a
+  capped ICP iteration count, with no loss of accuracy.
+- **Key finding**: single-view depth cannot resolve certain symmetry-induced
+  pose ambiguities ("flips") — the wrong pose fits the observed surface as
+  well as the correct one. The pipeline detects and flags these cases rather
+  than guessing, and the analysis traces two distinct flip mechanisms to
+  their sources in detector and keypoint design.
 
-Run inference (example):
+Full methodology, evidence, and evaluation are in the project report; a
+step-by-step operating guide is in the handover manual (see below).
 
-```bash
-python3 estimator/solver/inference.py
-```
+## Repository layout
 
-Solve Pose and Visualize (example):
+| Path | Contents |
+|---|---|
+| `estimator/solver/modules/utils/` | Core pipeline: `depth_v2.py` (gated refinement), `depth.py` (lab ICP), `yolo.py` (detection + fixes), `pnp.py`, calibration and metrics tooling |
+| `estimator/solver/` | Entry points (`pose.py`), evaluation scripts (`run_metrics.py`, `ab_alias_smoke.py`), figure generation (`icp_smoke_test.py`, `visualize_icp.py`), retraining tooling (`coco_to_yolo.py`, `split_dataset.py`) |
+| `estimator/weights/` | Trained detector weights (original and retrained) |
+| `data generator/` | Blender-based synthetic RGB-D dataset generator |
+| `TRAIN/` | Detector training configs and dataset splits |
+| `estimator/solver/archive/`, `archive_kit/` | Superseded scripts and configs, kept for reproducibility |
 
-```bash
-python3 estimator/solver/pose.py
-```
+See the handover manual for exact commands to run inference, reproduce the
+evaluation numbers, regenerate datasets, and retrain the detector.
 
-Generate synthetic data (Blender):
+## Status
 
-```bash
-blender /path/to/blenderFile --background --python /data generator/runinblender.py
-```
+Pipeline design, gate calibration, and evaluation are complete and validated
+on synthetic data. Detector retraining has been performed once (original
+keypoint layout, expanded distance/viewpoint range) with measured
+improvement. **Not yet done:** retraining with a redistributed keypoint
+layout (to remove a known keypoint-placement pose-flip), on-device Jetson
+benchmarking, and real-sensor (RealSense) validation — all synthetic-only
+results should be read with that scope in mind.
 
-<!-- Train a model (example):
+## Requirements
 
-```bash
-needs update
-``` -->
-
-Notes: each script contains its own CLI and usage notes. Inspect the top of the script files for specific flags and configuration options.
-
-## Evaluation and logs
-- Pose error CSVs (examples): `pose_errors.csv`
-
-## License
-See the `LICENSE` file in the repository root.
+Python 3, with `ultralytics`, `opencv-python`, `open3d`, `numpy<2`, `scipy`.
+Synthetic data generation requires Blender 5.0.
