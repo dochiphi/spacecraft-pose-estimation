@@ -5,6 +5,12 @@ mock-up, built for autonomous robotic grasping. Combines YOLO keypoint
 detection, multi-face PnP, and a gated depth-ICP refinement stage, targeting
 deployment on a Jetson Orin Nano with an Intel RealSense D435i.
 
+<p align="center">
+  <img src="/media/photos/f1.png" width="600">
+</p>
+<p align="center">
+
+
 This repository builds on an original YOLO + PnP pipeline by
 [Sabal Dahal](https://github.com/sabaldahal/Robot-Vision), extending it with
 depth-based pose refinement, a ground-truth-free gating mechanism, symmetry
